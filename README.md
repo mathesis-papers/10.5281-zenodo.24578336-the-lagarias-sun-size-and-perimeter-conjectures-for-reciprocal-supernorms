@@ -5,13 +5,15 @@
 We prove the Lagarias–Sun conjectures on reciprocal supernorms at fixed size and fixed perimeter (arXiv:2308.15303v1, §3.3, Conjectures 3.5–3.6, (3.16)–(3.17)): each sum is asymptotic to e^γ/n. A convolution recurrence treats size, and deleting a largest part treats perimeter. Restricting each part to at most M occurrences divides the leading constant by ζ(M+1), also in the largest-part ensemble, whose unrestricted limit was proved by Lagarias and Sun in the journal version. The fixed-perimeter reciprocal-norm sum is n − log n − γ + o(1).
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.24578337](https://doi.org/10.5281/zenodo.24578337)
+- Concept DOI: [https://doi.org/10.5281/zenodo.24578336](https://doi.org/10.5281/zenodo.24578336)
 - License: CC-BY-4.0
 - Version: 2
 - Mathesis record: [lagarias-sun-2024-supernorm-size-asymptotic](https://mathesis-omega-research.apps.chrono-ai.fun/papers/lagarias-sun-2024-supernorm-size-asymptotic?version=2)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). The Lagarias–Sun size and perimeter conjectures for reciprocal supernorms. Mathesis, version 2. https://mathesis-omega-research.apps.chrono-ai.fun/papers/lagarias-sun-2024-supernorm-size-asymptotic?version=2
+Haobo Ma, Wenlin Zhang (2026). The Lagarias–Sun size and perimeter conjectures for reciprocal supernorms. Mathesis, version 2. https://doi.org/10.5281/zenodo.24578337
 
 ## Statement progress
 
