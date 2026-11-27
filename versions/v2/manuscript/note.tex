@@ -1,0 +1,167 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={The Lagarias--Sun size and perimeter conjectures for reciprocal supernorms},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Integer partitions and reciprocal supernorms; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{The Lagarias--Sun size and perimeter conjectures for reciprocal supernorms}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore;\\\small ChronoAI Pte Ltd, Singapore}
+\date{27 November 2026}
+\newcommand{\wsize}{\widehat W_{\mathrm{size}}}
+\newcommand{\wper}{\widehat W_{\mathrm{per}}}
+\newcommand{\wmax}{\widehat W_{\max}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove the Lagarias--Sun conjectures on reciprocal supernorms at fixed size and fixed perimeter (arXiv:2308.15303v1, \S3.3, Conjectures~3.5--3.6, (3.16)--(3.17)): each sum is asymptotic to $e^\gamma/n$. A convolution recurrence treats size, and deleting a largest part treats perimeter. Restricting each part to at most $M$ occurrences divides the leading constant by $\zeta(M+1)$, also in the largest-part ensemble, whose unrestricted limit was proved by Lagarias and Sun in the journal version. The fixed-perimeter reciprocal-norm sum is $n-\log n-\gamma+o(1)$.
+\end{abstract}
+
+\section{The three ensembles}
+
+Let $p_d$ be the $d$th prime for $d\geq 1$, with $p_1=2$. For a partition $\lambda$, write $m_d(\lambda)$ for the multiplicity of $d$, $|\lambda|$ for the sum of the parts and $\ell(\lambda)$ for their number. Its reciprocal supernorm weight is $w(\lambda)=\prod_{d\ge1}p_d^{-m_d(\lambda)}$ \cite[\S1]{djs}; the empty partition has weight $1$. For nonempty $\lambda$, the perimeter is $\max(\lambda)+\ell(\lambda)-1$. For $n\ge1$, let $\wsize(n)$, $\wper(n)$ and $\wmax(n)$ be the sums of $w(\lambda)$ over partitions of size, perimeter and largest part $n$, respectively. Put $\wsize(0)=1$ and let $\gamma$ denote Euler's constant.
+
+Lagarias and Sun established cumulative asymptotics for these ensembles \cite[Theorems~3.2--3.4]{lsv1}. Their journal version proves the pointwise largest-part asymptotic as Theorem~3.5 and states the size and perimeter conjectures as Conjectures~3.7 and~3.6, respectively \cite{lsj}. For size, the cumulative estimate alone cannot be differenced to get the desired limit: for $c>0$, the sequence $a_{2r}=c/r$, $a_{2r-1}=0$ for $r\ge1$ has cumulative mass asymptotic to $c\log n$ but no limit for $na_n$. The recurrence below supplies the additional control.
+
+\begin{theorem}\label{thm:main}
+As the positive integer $n$ tends to infinity,
+\[
+  n\wsize(n)\longrightarrow e^\gamma,
+  \qquad n\wper(n)\longrightarrow e^\gamma.
+\]
+\end{theorem}
+
+\section{The fixed-size limit}\label{sec:size}
+
+Set $a_n=\wsize(n)$, $A_N=\sum_{k=0}^N a_k$, and
+\[
+ E_m=\prod_{d=1}^m(1-1/p_d)^{-1},\qquad c=e^\gamma.
+\]
+Mertens' product theorem gives $E_m\sim c\log p_m$; the prime number theorem gives $p_m\sim m\log m$ and hence $E_m\sim c\log m$ \cite[Lemmas~4.3--4.4]{lsv1}. To see the cumulative estimate directly, the total weight of all partitions with parts at most $m$ is $E_m$. After division by $E_m$, the multiplicities are independent geometric random variables on $\{0,1,\ldots\}$ with means $1/(p_d-1)$. Their expected total size is $\sum_{d\le m}d/(p_d-1)\le m$, since $p_d\ge d+1$. By Markov's inequality, their weight of size at most $N$ is at least $E_m(1-m/N)$ for $N\ge1$. Also $A_N\le E_N$ because no partition of size at most $N$ has a part larger than $N$. With $m=\lfloor N/\log N\rfloor$ for large $N$, these bounds give
+\begin{equation}\label{eq:cum}
+ A_N\sim c\log N.
+\end{equation}
+
+The formal power series $F(z)=\sum_{n\ge0}a_nz^n$ equals $\prod_{d\ge1}(1-z^d/p_d)^{-1}$ by summing over multiplicities. Products and derivatives are valid coefficientwise: a coefficient of degree at most $n$ uses only factors with $d\le n$. Logarithmic differentiation, with $F(0)=1$, yields
+\begin{equation}\label{eq:rec}
+ na_n=\sum_{j=1}^n b_j a_{n-j},\qquad b_j=\sum_{d\mid j}\frac{d}{p_d^{j/d}}.
+\end{equation}
+The term $d=j$ contributes $j/p_j\sim 1/\log j$. To bound the rest, write $r=j/d\ge2$. For $r\le\sqrt j$, we have $p_d\ge\sqrt j$ and $d/p_d^r\le j^{-(r-1)/2}$. For $r>\sqrt j$, use $p_d\ge2$ to get $d/p_d^r\le2^{-(r-1)}$. Each $r$ occurs at most once. Summing the two geometric bounds gives a remainder $O(j^{-1/2})$. Thus $b_j\log j\to1$ and $b_j\to0$.
+
+Write $q=\lfloor n/2\rfloor$. The portion of \eqref{eq:rec} with $j>q$ is
+\[
+ T_n=\sum_{k=0}^{n-q-1} b_{n-k}a_k
+     =\frac{1+o(1)}{\log n}A_{n-q-1}\longrightarrow c.
+\]
+Here $b_j\log n\to1$ uniformly for $q<j\le n$, since $b_j\log j\to1$ and $\log j/\log n\to1$ uniformly on that interval. The other portion is $U_n=\sum_{j=1}^q b_ja_{n-j}$. Put $\eta_n=(2/n)\sum_{j=1}^q b_j$. The convergence $b_j\to0$ implies $\eta_n\to0$ by Ces\`aro averaging. If $ka_k\le K$ for all $1\le k<n$, then $n-j\ge n/2$ in $U_n$, and $0\le U_n\le K\eta_n$. Choose $M>0$ bounding all $T_n$ and choose $N$ with $\eta_n\le1/2$ for all $n\ge N$. Take $K\ge2M$ and $K\ge ka_k$ for $1\le k<N$. Strong induction using $na_n=T_n+U_n\le M+K/2$ now gives $na_n\le K$ for all $n\ge1$. It follows that $U_n\to0$, proving the size limit.
+
+\section{The fixed-perimeter limit}\label{sec:per}
+
+For $m\ge1$ define the length generating function
+\[
+ H_m(z)=\prod_{d=1}^m(1-z/p_d)^{-1},\qquad h_{m,k}=[z^k]H_m(z).
+\]
+Deleting one occurrence of the largest part $m$ from a partition of perimeter $n$ leaves a partition of length $k=n-m$ with parts at most $m$. Inserting $m$ is its inverse, including when several largest parts coincide. Thus
+\begin{equation}\label{eq:per}
+ \wper(n)=\sum_{k=0}^{n-1}\frac{h_{n-k,k}}{p_{n-k}}.
+\end{equation}
+Also $H_m(1)=E_m$. Fix $t=3/2$. For $m\le n$,
+\[
+ \log H_m(t)=\sum_{d=1}^m -\log(1-t/p_d)
+ \le 6\sum_{d=1}^m\frac{1}{p_d}\le 6\log(n+1),
+\]
+using $-\log(1-x)\le x/(1-x)$ for $0\le x<1$ and $p_d\ge d+1$. Consequently $H_m(t)\le(n+1)^6$. With $L=\lfloor\sqrt n\rfloor$, the terms $k>L$ in \eqref{eq:per} have total at most $(n+1)^6\sum_{k>L}t^{-k}=o(1/n)$, since $h_{m,k}\le t^{-k}H_m(t)$. Similarly, for $m\le n$, the omitted tail of $H_m(1)$ after degree $L$ is at most $(n+1)^6 t^{-L}$.
+
+For $n\ge2$ and $0\le k\le L$ the coefficients satisfy $h_{n-L,k}\le h_{n-k,k}\le h_{n,k}$, since appending a factor with nonnegative coefficients and constant coefficient $1$ cannot decrease any coefficient. Summing and using $E_{n-L}\sim E_n\sim c\log n$ shows $\sum_{k=0}^L h_{n-k,k}\sim c\log n$. The estimate $p_{n-k}\sim n\log n$ is uniform for $0\le k\le L$, by the prime number theorem and $(n-L)/n\to1$. Thus the first $L+1$ terms of \eqref{eq:per} give $c/n$ asymptotically. The bound on the remaining terms proves the perimeter limit.
+
+\section{Bounded multiplicities and higher powers}
+
+\begin{corollary}\label{cor:cap}
+Fix an integer $M\ge1$. In each of the size, perimeter and largest-part ensembles, the sum over partitions with every multiplicity at most $M$ is asymptotic to $e^\gamma/(\zeta(M+1)n)$, where $\zeta(s)=\sum_{j\ge1}j^{-s}$ for $s>1$. In particular, this answers the distinct-parts question in \cite[\S6.2]{lsv1,lsj} for size, and gives the corresponding limits for perimeter and largest part.
+\end{corollary}
+\begin{proof}
+Write $E_m^{(M)}$ for the weight of all allowed partitions with parts at most $m$. The finite geometric sums give
+\[
+ E_m^{(M)}=E_m\prod_{d=1}^m(1-p_d^{-(M+1)})
+ \sim \frac{c}{\zeta(M+1)}\log m
+\]
+by the Euler product for $\zeta$. The normalized counts are the geometric counts conditioned separately to be at most $M$, so their means do not increase. The same Markov bound proves \eqref{eq:cum} with $c$ replaced by $c/\zeta(M+1)$. Logarithmic differentiation now gives the kernel in \eqref{eq:rec} with each summand multiplied by $1-(M+1)\mathbf{1}_{M+1\mid j/d}$, where $\mathbf{1}$ denotes the indicator of the divisibility condition. The $d=j$ term is unchanged and the absolute value of the remaining sum is at most $M$ times the previous geometric bound. The new kernel still satisfies $b_j\log j\to1$; using $|b_j|$ in the bound for $|U_n|$ makes the same induction apply.
+
+For perimeter, after deleting $m$ the residual multiplicity of $m$ is at most $M-1$. Its length coefficients are therefore bounded below by those from the capped product through $m-1$ and above by those from the capped product through $m$. For $k\le L$ use the capped products through $n-L-1$ and $n$ as common bounds. The uncapped tail bound still applies, and both capped products at $1$ have the stated leading constant. For the largest-part ensemble, the sum lies between $E_{n-1}^{(M)}/p_n$ and $E_n^{(M)}/p_n$ by the same deletion. Both bounds have the required asymptotic.
+\end{proof}
+
+\begin{corollary}\label{cor:power}
+Fix $\beta>1$. Write $B_\beta=\prod_{d\ge1}(1-p_d^{-\beta})^{-1}$ and $D_\beta=\prod_{d\ge2}(1-d^{-\beta})^{-1}$. With weights $\prod_d p_d^{-\beta m_d(\lambda)}$, each of the three ensemble sums is asymptotic to $B_\beta p_n^{-\beta}$. With weights $\prod_d d^{-\beta m_d(\lambda)}$, the size and perimeter sums both tend to $D_\beta$, and the largest-part sum restricted to partitions without ones is asymptotic to $D_\beta n^{-\beta}$. This treats the range $\beta>1$ of \cite[\S6.1]{lsv1,lsj}.
+\end{corollary}
+\begin{proof}
+The products converge by comparison with $\sum_{d\ge2}d^{-\beta}$. In the supernorm perimeter argument, replace $1/p_d$ by $p_d^{-\beta}$; the original tail bound still applies, the products at $1$ now tend to $B_\beta$, and $p_{n-k}^{-\beta}/p_n^{-\beta}\to1$ uniformly for $k\le L$. The largest-part sum is $p_n^{-\beta}$ times the product through $n$.
+
+For size, use $a_n$ and $b_j$ for the coefficients and kernel with the new weights, and put $v_n=np_n^{-\beta}$. The term $d=j$ is $v_j$. For $r=j/d\ge2$ with $r\le\sqrt j$, bound $d/p_d^{\beta r}\le j^{(1-\beta r)/2}$; for $r>\sqrt j$ use $2^{1-\beta r}$. Thus $b_j-v_j=O(j^{1/2-\beta})=o(v_j)$. Also $\sum_{k\ge0}a_k=B_\beta$. By the prime number theorem, $b_{n-k}/v_n$ is bounded uniformly for $k<n-\lfloor n/2\rfloor$ and tends to $1$ for each fixed $k$. Dominated convergence gives $T_n/v_n\to B_\beta$ for the large-index portion of the kernel. If $a_i\le Kp_i^{-\beta}$ for $1\le i<n$, the other portion satisfies $U_n/v_n\le (CK/n)\sum_{j\le n/2}b_j$ with a constant $C$ independent of $n$, since $p_n/p_{n-j}$ is bounded for $j\le n/2$. As $b_j\to0$, this bound proves $a_n\le Kp_n^{-\beta}$ by the same induction and then $U_n/v_n\to0$.
+
+For the norm, set $D_m=\prod_{d=2}^m(1-d^{-\beta})^{-1}$ for $m\ge1$. In size, removing all ones leaves any partition of size at most $n$ with parts at least $2$, so the sum tends to $D_\beta$. For perimeter, deletion of a largest part $m$ gives its contribution as $m^{-\beta}$ times the sum of the coefficients through degree $n-m$ of $\prod_{d=2}^m(1-zd^{-\beta})^{-1}$: arbitrary ones supply the unused length. For fixed $m$ this contribution tends to $m^{-\beta}D_m$, and it is always bounded by that quantity. Their sum over $m\ge1$ is $D_\beta$, since the $m=1$ term is $1$ and $m^{-\beta}D_m=D_m-D_{m-1}$ for $m\ge2$. Dominated convergence gives the perimeter limit. For largest part $n\ge2$ with no ones, deleting $n$ gives exactly $n^{-\beta}D_n$.
+\end{proof}
+
+\section{Companion statements and formal scope}
+
+For the largest-part ensemble, deleting one occurrence of $n$ gives exactly $\wmax(n)=E_n/p_n$. In particular, $\wmax(n)\sim c/n$, the journal result cited above, which resolves Conjecture~3.7 of the preprint. The separate question in the preprint preceding Conjecture~3.5, whether $\wper(n)\le\wmax(n)$ for every positive $n$, has a negative answer. At $n=5$, the five terms in \eqref{eq:per}, ordered by increasing largest part, give
+\[
+ \wper(5)=\frac1{32}+\frac{65}{648}+\frac{661}{4500}
+          +\frac{247}{1470}+\frac1{11}
+          =\frac{93846563}{174636000}>\frac7{16}=\wmax(5).
+\]
+
+Let $W_{\mathrm{size}}(n)=\sum_{|\lambda|=n}\prod_{d\ge1}d^{-m_d(\lambda)}$ be the reciprocal-norm sum. Lehmer proved $W_{\mathrm{size}}(n)\sim e^{-\gamma}n$ \cite{lehmer}; see also \cite[Theorem~1.1]{lsj}. Multiplication by the size limit gives $W_{\mathrm{size}}(n)\wsize(n)\to1$, Conjecture~3.8 in both versions \cite[(3.19)]{lsv1,lsj}.
+
+\pagebreak
+\begin{corollary}\label{cor:norm}
+For the reciprocal-norm sum $W_{\mathrm{per}}(n)$ over partitions of perimeter $n\ge1$,
+\[
+ 0\le n-W_{\mathrm{per}}(n)\le H_{n-1},\qquad
+ W_{\mathrm{per}}(n)=n-H_{n-1}+O\!\left(\frac{(\log n)^2}{n}\right),
+\]
+where $H_j=\sum_{d=1}^j1/d$ with $H_0=0$. In particular $W_{\mathrm{per}}(n)=n-\log n-\gamma+o(1)$, answering the leading-term question of \cite[\S1 and Appendix~A.1]{lsj} and giving the logarithmic correction.
+\end{corollary}
+\begin{proof}
+Apply the largest-part deletion in \eqref{eq:per} with weights $1/d$ in place of $1/p_d$. The length series after deleting $m$ is $(1-z)^{-1}\prod_{d=2}^m(1-z/d)^{-1}$. The product over $d\ge2$ has value $m$ at $z=1$ by telescoping. After normalization by $m$, its coefficients are the probabilities of the sum $L_m=\sum_{d=2}^m X_d$ of independent geometric counts, with $\Pr(X_d=r)=(1-1/d)d^{-r}$ for $r\ge0$. The factor $(1-z)^{-1}$ makes the coefficient at degree $n-m$, after division by $m$, equal to $\Pr(L_m\le n-m)$. Hence $n-W_{\mathrm{per}}(n)=\sum_{m=1}^n\Pr(L_m>n-m)$. Couple the sums using the same counts, so $L_m\le L_n$ for $m\le n$. The deficit is nonnegative and bounded by $\sum_{k\ge0}\Pr(L_n>k)=\mathbb{E}L_n=\sum_{d=2}^n1/(d-1)$, including the empty sum at $n=1$.
+
+For $0\le k\le R=\lceil 8\log n\rceil<n$, the difference between $\Pr(L_n>k)$ and $\Pr(L_{n-k}>k)$ is at most $\Pr(L_n\ne L_{n-k})\le\sum_{d=n-k+1}^n1/d\le k/(n-R)$. Summing gives $O(R^2/n)$ as $n\to\infty$. For $t=3/2$, $\mathbb{E}t^{L_n}=\prod_{d=2}^n(d-1)/(d-t)=O(n^{1/2})$, since the logarithm of each factor is $1/(2d)+O(d^{-2})$. Thus $\sum_{k>R}\Pr(L_n>k)=O(n^{1/2}t^{-R})=o(1/n)$. Together these bounds compare the deficit with $\mathbb{E}L_n$ to the stated error.
+\end{proof}
+
+The Lean declaration \href{https://github.com/the-omega-institute/trureturing/blob/40ae81c09797bef5d9be159508ca5f85dae9f958/D5/S3/Arith/Partitions/SupernormSizeAsymptotic.lean\#L953}{\texttt{SupernormSizeAsymptotic.result}} proves the unrestricted size limit in Theorem~\ref{thm:main}; its \texttt{Wsize} sums over all partitions of $n$ and uses the same one-based prime indexing for positive parts. The perimeter limit, the reciprocal-norm product limit and Corollaries~\ref{cor:cap}--\ref{cor:norm} have written proofs. The pointwise ordering fails by the exact calculation at $n=5$; the cumulative ordering is unaffected.
+
+\smallskip\noindent
+License: \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+
+\begin{thebibliography}{9}
+\bibitem{lsv1} J. C. Lagarias and C. Sun,
+  \emph{Asymptotics of reciprocal supernorm partition statistics},
+  \href{https://arxiv.org/abs/2308.15303v1}{arXiv:2308.15303v1}, 2023.
+\bibitem{lsj} J. C. Lagarias and C. Sun,
+  \emph{Asymptotics of reciprocal supernorm partition statistics},
+  Ramanujan J. \textbf{65} (2024), 487--520.
+  \href{https://doi.org/10.1007/s11139-024-00893-8}{doi:10.1007/s11139-024-00893-8}.
+\bibitem{lehmer} D. H. Lehmer,
+  \emph{On reciprocally weighted partitions},
+  Acta Arith. \textbf{21} (1972), 379--388.
+  \href{https://doi.org/10.4064/aa-21-1-379-388}{doi:10.4064/aa-21-1-379-388}.
+\bibitem{djs} M. L. Dawsey, M. Just and R. Schneider,
+  \emph{A ``supernormal'' partition statistic}, J. Number Theory \textbf{241} (2022),
+  120--141. \href{https://doi.org/10.1016/j.jnt.2022.03.003}{doi:10.1016/j.jnt.2022.03.003}.
+\end{thebibliography}
+
+\end{document}

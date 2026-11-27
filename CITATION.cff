@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, cite it."
+title: "The Lagarias–Sun size and perimeter conjectures for reciprocal supernorms"
+authors:
+  - name: "Haobo Ma"
+  - name: "Wenlin Zhang"
+date-released: "2026-11-27"
+version: "2"
+url: "https://mathesis-omega-research.apps.chrono-ai.fun/papers/lagarias-sun-2024-supernorm-size-asymptotic?version=2"
+license: "CC-BY-4.0"
