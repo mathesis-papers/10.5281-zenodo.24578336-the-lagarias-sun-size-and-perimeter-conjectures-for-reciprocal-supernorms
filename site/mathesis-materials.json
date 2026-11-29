@@ -1,11 +1,11 @@
 {
-  "schema": "mathesis.materials.v1",
-  "work": "lagarias-sun-2024-supernorm-size-asymptotic",
-  "version": 2,
-  "repository_url": "https://github.com/mathesis-papers/lagarias-sun-2024-supernorm-size-asymptotic",
-  "site_url": "https://papers.trureturing.org/lagarias-sun-2024-supernorm-size-asymptotic/",
   "doi": "10.5281/zenodo.24578337",
   "reading": {},
+  "repository_url": "https://github.com/mathesis-papers/lagarias-sun-2024-supernorm-size-asymptotic",
+  "schema": "mathesis.materials.v1",
+  "site_url": "https://papers.trureturing.org/lagarias-sun-2024-supernorm-size-asymptotic/",
   "slides": [],
-  "visualizations": []
+  "version": 2,
+  "visualizations": [],
+  "work": "lagarias-sun-2024-supernorm-size-asymptotic"
 }
