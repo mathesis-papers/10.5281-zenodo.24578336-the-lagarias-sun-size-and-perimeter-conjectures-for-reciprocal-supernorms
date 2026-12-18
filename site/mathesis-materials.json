@@ -1,6 +1,9 @@
 {
   "doi": "10.5281/zenodo.24578337",
-  "reading": {},
+  "reading": {
+    "en": "https://papers.trureturing.org/10.5281-zenodo.24578336-the-lagarias-sun-size-and-perimeter-conjectures-for-reciprocal-supernorms/en/",
+    "zh": "https://papers.trureturing.org/10.5281-zenodo.24578336-the-lagarias-sun-size-and-perimeter-conjectures-for-reciprocal-supernorms/zh/"
+  },
   "repository_url": "https://github.com/mathesis-papers/10.5281-zenodo.24578336-the-lagarias-sun-size-and-perimeter-conjectures-for-reciprocal-supernorms",
   "schema": "mathesis.materials.v1",
   "site_url": "https://papers.trureturing.org/10.5281-zenodo.24578336-the-lagarias-sun-size-and-perimeter-conjectures-for-reciprocal-supernorms/",
